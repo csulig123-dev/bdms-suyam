@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+  <meta charset="UTF-8">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- Boxicons CSS -->
+    <link rel="stylesheet" href="assets/boxicons/css/boxicons.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <title>SUYAM</title>
+    <style>
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+:root {
+    --white-color: #fff;
+    --blue-color: #4070f4;
+    --grey-color: #707070;
+    --grey-color-light: #aaa;
+    --bg-color: #f0f2f5;
+    --sidebar-color: #fff;
+    --nav-color: #fff;
+    --border-color: #ddd;
+    --table-hover: #f9f9f9;
+    --sidebar-width: 260px;
+    --sidebar-close-width: 80px;
+}
+
+body.dark {
+    --white-color: #333;
+    --blue-color: #fff;
+    --grey-color: #f2f2f2;
+    --bg-color: #1a1a1a;
+    --sidebar-color: #242526;
+    --nav-color: #242526;
+    --border-color: #444;
+    --table-hover: #2c2d2e;
+}
+
+/* BODY */
+body, html {
+    background-color: var(--bg-color);
+    transition: all 0.5s ease;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+        
+.spin {
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+        
+        #regBtn,#regBtn2{
+            height: auto;
+            width: 10%;
+        }
+
+/* LOGIN */
+        #loginOverlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: flex-end; 
+      align-items: stretch; 
+      transition: opacity 0.5s ease;
+      z-index: 10;
+    }
+
+    #loginOverlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(135deg, rgba(209, 250, 229, 0.8) 0%, rgba(125, 211, 252, 0.75) 100%),
+        url('https://files01.pna.gov.ph/category-list/2025/07/29/4ps-beneficiaries-caraga-region.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(3px);
+      z-index: -1;
+      transform: scaleX(-1);
+    }
+    .login-box, .sign-box {
+      background: rgb(255, 255, 255);
+      padding: 60px 45px;
+      width: 90%; 
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      border-radius: 0;
+      box-shadow: -15px 0 35px rgba(0,0,0,0.1);
+      overflow-y: auto;
+      z-index: 20;
+      transition: var(--transition);
+      backface-visibility: hidden;
+    }
+    .login_cap {
+    color: #fff;
+    flex: 1.5;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 3rem;
+    }
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+
+/* BUTTONS */
+.login-btn,.signup-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--blue-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.login-btn:hover,.signup-btn:hover { background: #2e5fd8; }
+
+/* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-color);
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            z-index: 1000;
+        }
+        .navbar_content {
+            display: flex;
+            align-items: center;
+            column-gap: 20px;
+        }
+
+        .theme-toggle {
+            font-size: 20px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .profile-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 50px;
+            transition: background 0.2s;
+            border: 1px solid var(--border-color);
+        }
+        .profile-trigger:hover { background: rgba(0,0,0,0.03); }
+        
+        .nav-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .nav-user-details { line-height: 1.2; text-align: right; }
+        .nav-user-name { font-size: 13px; font-weight: 600; display: block; color: #999; }
+        .nav-user-role { font-size: 10px; color: #999; }
+ /* Popover Menu */
+        .profile-popover {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 200px;
+            background: var(--sidebar-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+            flex-direction: column;
+            padding: 8px;
+            z-index: 1100;
+            animation: popIn 0.2s ease-out;
+        }
+        .profile-popover.show { display: flex; }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .popover-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .popover-item:hover { background: var(--bg-color); }
+        .popover-item i { font-size: 18px; }
+        .popover-item.logout { color: #ff4d4d; border-top: 1px solid var(--border-color); border-radius: 0 0 8px 8px; margin-top: 5px; }
+
+                
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100%;
+    padding: 80px 14px 20px;
+    background: var(--sidebar-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.5s;
+}
+
+.sidebar.close { width: var(--sidebar-close-width); }
+
+.nav_link {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--grey-color);
+    text-decoration: none;
+}
+
+.nav_link:hover,
+.active-nav {
+    background: var(--blue-color);
+    color: #fff;
+}
+
+/* SUBMENU */
+.submenu {
+    display: none;
+    padding-left: 20px;
+}
+
+.dropdown.active .submenu {
+    display: block;
+}
+
+/* CONTENT */
+        .content-page {
+            display: none;
+            margin-left: 260px;
+            padding: 100px 40px 40px;
+            transition: all 0.5s ease;
+            min-height: 100vh;
+        }
+        .sidebar.close ~ .content-page {
+            margin-left: 80px;
+        }
+        .active-view {
+            display: block;
+        }
+
+/* CARD */
+.card {
+    background: var(--sidebar-color);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* MODAL */
+#exportModal,#detailsModal,
+#printModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#exportModal.active,#detailsModal.active,
+#printModal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 95%;
+}
+/*User Search Tool Bar*/
+        
+    .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    border-radius: 8px;
+    }
+    .search_options{
+    position: relative;
+    display: inline-flex;
+    }
+    .search_options button {
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    padding: 5px;
+    }
+    .search_dropdown {
+    position: absolute;
+    top: 30px;
+    right: 0; 
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 180px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    z-index: 100;
+}
+    .search_dropdown button {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    color: #999;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    }
+    .search_dropdown button:hover {
+        background: #f1f1f1;
+    }
+
+/* CHART */
+.chart-bar {
+    background: linear-gradient(to top, #3b82f6, #60a5fa);
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+}
+
+#toast.show {
+    display: block;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+            .sidebar {
+                left: -260px;
+            }
+            .sidebar.show {
+                left: 0;
+                width: 260px;
+            }
+            .content-page {
+                width: 100%;
+                margin-left: 0 !important;
+                padding: 100px 20px 20px;
+            }
+            .sidebar-overlay {
+                position: fixed;
+                top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.4);
+                z-index: 99;
+                display: none;
+            }
+            .sidebar.show + .sidebar-overlay {
+                display: block;
+            }
+        }
+        .hidden { display:none !important; }
+}
+
+/* PRINT */
+@media print {
+    body * { display: none !important; }
+    #printContent { display: block !important; }
+}
+
+.hidden { display: none !important; }
+
+#sewingCanvas {
+    max-width: 100%;
+    border-radius: 8px;
+}
+        input[type="text"]:not(#username),
+        {
+            text-transform: uppercase;
+        }
+
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            left: 0;
+            background-color: var(--nav-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            z-index: 1000;
+            box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+        }
+        .logo_item {
+            display: flex;
+            align-items: center;
+            column-gap: 10px;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--blue-color);
+        }
+        .navbar_content {
+            display: flex;
+            align-items: center;
+            column-gap: 25px;
+        }
+        .navbar_content i {
+            font-size: 20px;
+            color: var(--grey-color);
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--sidebar-color);
+            width: 260px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding: 80px 14px 20px;
+            z-index: 100;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .sidebar.close {
+            width: 80px;
+        }
+        .menu_items {
+            padding: 0;
+            list-style: none;
+        }
+        .navlink_icon {
+            font-size: 22px;
+            min-width: 50px;
+            line-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+        .navlink {
+            font-size: 16px;
+            white-space: nowrap;
+            transition: opacity 0.3s ease;
+        }
+        .sidebar.close .navlink {
+            display: none;
+        }
+        .nav_link {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--grey-color);
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+        .sidebar.close .nav_link {
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .nav_link:hover, .active-nav {
+            color: #fff;
+            background-color: #4070f4;
+        }
+        
+        .bottom_content {
+            border-top: 1px solid var(--grey-color-light);
+            padding-top: 20px;
+        }
+        .bottom {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            color: var(--grey-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .sidebar.close .bottom {
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .bottom:hover {
+            background-color: #ff4d4d1a;
+            color: #ff4d4d;
+        }
+         /* Submenu hidden by default */
+        #sewingCanvas {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .submenu {
+            display: none;
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .dropdown.active .submenu {
+            display: block;
+        }
+
+        .submenu li {
+            width: 100%;
+        }
+
+        .submenu li a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--grey-color);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .submenu li a:hover,  .submenu li a.active-nav {
+            color: #fff;
+            background-color: #4070f4;
+        }
+
+        /* Rotate arrow when open */
+        .dropdown.active .dropdown_icon {
+            transform: rotate(180deg);
+            transition: 0.3s;
+        }
+
+        /* Dashboard Components */
+        .card {
+            background: var(--sidebar-color);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--grey-color);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--grey-color);
+            font-size: 14px;
+        }
+        tr:hover {
+            background-color: var(--table-hover);
+        }
+
+        /* Search Box Styles */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--sidebar-color);
+            color: var(--grey-color);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus {
+            border-color: var(--blue-color);
+        }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--grey-color-light);
+        }
+        .childRow {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+
+        .removeChild {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .add-child-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-child-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Upload Menu */
+        .upload-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 18px;
+            background: #cce1fb;
+            color: #66a8ff;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+		.pagination {
+    display: flex;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+.pagination button {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.pagination button.active {
+    background: var(--blue-color);
+    color: #fff;
+    font-weight: bold;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+    .upload-options {
+    display: none;
+    background: var(--sidebar-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    
+    /* Vertical alignment */
+    grid-template-columns: 1fr; 
+    gap: 8px;
+}
+
+.upload-options.active {
+    display: grid;
+}
+
+.opt-item {
+    /* Layout for Icon + Text */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--grey-color);
+    font-size: 13px; 
+    font-family: inherit;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.opt-item i {
+    font-size: 18px;
+}
+
+.opt-item:hover {
+    background: var(--blue-color);
+    color: #fff;
+    border-color: var(--blue-color);
+}
+       
+        .view-btn {
+            background: #4070f415;
+            color: var(--blue-color);
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+        .view-btn:hover {
+            background: var(--blue-color);
+            color: #fff;
+        }
+
+        
+        .profile-edit-img {
+            grid-column: span 2;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+        .preview-circle {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-color);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .img-controls h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .img-controls p { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+        .file-label { 
+            font-size: 12px; color: #fff; 
+            background: var(--primary-color);
+            padding: 6px 14px; border-radius: 8px;
+            cursor: pointer; font-weight: 500;
+        }
+
+        .section-title {
+            grid-column: span 2;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border-color); }
+        
+        .section-desc {
+            grid-column: span 2;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: -15px;
+        }
+
+        .form-footer {
+            grid-column: span 2;
+            padding: 20px 30px;
+            background: var(--sidebar-color);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-shrink: 0; /* Keep it visible at the bottom */
+        }
+        /* --- MODAL BACKDROP --- */
+        
+        #exportModal,#detailsModal,#printModal,#profileModal {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease-in-out;
+            backdrop-filter: blur(2px);
+        }
+
+        #detailsModal.active,#exportModal.active,
+        #printModal.active,#profileModal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- MODAL CONTENT BOX --- */
+        .modal-content {
+            background: #ffffff;
+            width: 95%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- TOP CLOSE ICON (Right Pinned) --- */
+        .close-icon-top {
+            position: absolute;
+            top: 18px;
+            right: 18px; /* Moved to right */
+            font-size: 24px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            z-index: 10;
+        }
+        .close-icon-top:hover { 
+            color: #ef4444; /* Red hover for close */
+            background: #fef2f2;
+        }
+
+        /* --- HEADER --- */
+        .modal-content h2 {
+            text-align: center;
+            padding: 22px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* --- FORM --- */
+        #modalForm, #profileForm {
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        fieldset {
+            border: none;
+            margin-bottom: 24px;
+        }
+
+        legend {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        legend::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #f1f5f9;
+            margin-left: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        input[type="date"] {
+            -webkit-appearance: none; 
+            -moz-appearance: none;    
+            appearance: none;
+            padding: 10px;
+            font-size: 16px;
+            height: 46px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .row-full {
+            display: block;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #475569;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+            color: #1e293b;
+            background-color: #ffffff;
+        }
+        /*---SWITCHES---*/
+        .switch {
+          position: relative;
+          display: inline-block;
+          width: 50px;
+          height: 24px;
+        }
+
+        .switch input { 
+          opacity: 0;
+          width: 0;
+          height: 0;
+        }
+
+        .slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0; left: 0;
+          right: 0; bottom: 0;
+          background-color: #ccc; /* default gray */
+          transition: 0.4s;
+          border-radius: 24px;
+        }
+
+        .slider:before {
+          position: absolute;
+          content: "";
+          height: 20px;
+          width: 20px;
+          left: 2px;
+          bottom: 2px;
+          background-color: white;
+          transition: 0.4s;
+          border-radius: 50%;
+        }
+
+        input:checked + .slider {
+          background-color: #28a745;
+        }
+
+        input:checked + .slider:before {
+          transform: translateX(26px);
+        }
+
+        .switch.approval .slider {
+          background-color: #ffc107 !important; 
+        }
+        /* --- CUSTOM DROPDOWN --- */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        input[readonly] {
+            background: #f8fafc;
+            color: #64748b;
+            border-style: dashed;
+        }
+
+        /* Helper/Alert Texts */
+        .info-text {
+            color: rgb(255, 72, 83);
+            font-size: 0.8rem;
+            font-style: italic;
+            margin: 4px 0 12px 0;
+            display: block;
+        }
+
+        /* --- FOOTER --- */
+        .modal-buttons {
+            gap: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-top: 1px solid #f1f5f9;
+            background: #ffffff;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .close-btn-text {
+            background: transparent;
+            color: #64748b;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .close-btn-text:hover { 
+            color: #1e293b; 
+            background: #f1f5f9;
+        }
+        .white-btn {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #ccc;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+        .white-btn:hover { background: #f0f0f0; }
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+        .save-btn:hover { background: #1d4ed8; }
+        
+        #dupRefContainer {
+            display: none;
+        }
+
+        /* Analytics Specific */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: var(--sidebar-color);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .stat-card:hover{
+            transform: translateY(-2px);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: #4070f420;
+            color: var(--blue-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .stat-info h4 {
+            font-size: 14px;
+            color: var(--grey-color-light);
+            font-weight: 400;
+        }
+        .stat-info span {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--grey-color);
+        }
+
+        /* Chart Placeholder */
+        #chart-bars {
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            border-left: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            padding: 5px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            margin: 0 4px;
+            background: linear-gradient(to top, #3b82f6, #60a5fa);
+            border-radius: 6px 6px 0 0;
+            transition: height 0.3s ease;
+        }
+        .chart-bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chart-bar {
+            width: 60%;
+            border-radius: 6px 6px 0 0;
+            background: linear-gradient(to top, #3b82f6, #60a5fa);
+            transition: height 0.3s ease, background 0.3s ease;
+        }
+
+        .chart-bar:hover {
+            background: linear-gradient(to top, #60a5fa, #3b82f6);
+        }
+
+        .chart-bar-label {
+            font-size: 11px;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        #managePagination {
+            display: flex;
+            gap: 5px;
+            margin-top: 15px;
+        }
+        #managePagination button {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #managePagination button.active {
+            background: var(--blue-color);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        #managePagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .manage-view-btn, .user-view-btn {
+            background: #4070f415;
+            color: var(--blue-color);
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+        .manage-view-btn:hover, .user-view-btn:hover {
+            background: var(--blue-color);
+            color: #fff;
+        }
+
+        .manage-view-btn i, .user-view-btn i {
+            font-size: 18px;
+        }
+        
+        #printContent > div {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .toggle-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--grey-color-light);
+        }
+
+        .toggle-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-link:hover {
+            text-decoration: underline;
+        }
+        
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(50px);
+            pointer-events: none;
+        }
+
+        .active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        @media screen and (max-width: 768px) {
+        #loginOverlay {
+        align-items: center;
+        justify-content: center; 
+        }
+            
+        .login_cap {
+        display: none;
+            }
+
+      .login-box, .sign-box {
+        height: 80%; 
+        width: 90%;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        border-left: 1px solid var(--border-color);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.29);
+        overflow-y: auto;
+      }
+            .sidebar {
+                left: -260px;
+            }
+            .sidebar.show {
+                left: 0;
+                width: 260px;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.4);
+                z-index: 99;
+                display: none;
+            }
+            .sidebar.show + .sidebar-overlay {
+                display: block;
+            }
+        }
+        .hidden { display:none !important; }
+        #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 12px 12px;
+    border-radius: 8px;
+    z-index: 10000; /* Must be higher than loginOverlay */
+    
+    /* Hidden by default */
+    display: none; 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* This is the class the JS adds */
+#toast.show {
+    display: block;
+    opacity: 1;
+}
+
+/* Optional: Colors for different types */
+#toast.success { 
+    background: linear-gradient(135deg, #28a0a7, #5cd6a5);
+}
+
+#toast.error {   
+    background: linear-gradient(135deg, #dc3545, #ffac6b);
+}
+
+#toast.info {    
+    background: linear-gradient(135deg, #176bb8, #65c9e7);
+}
+
+        
+
+        
+@media print {
+
+    body * {
+        display: none !important;
+    }
+
+    #printContent {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    #printContent * {
+        display: revert !important;
+    }
+
+    .page-break {
+        page-break-after: always;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 20mm;
+    }
+
+    .rotate-first {
+        transform: rotate(90deg) translateY(-100%);
+        transform-origin: top left;
+
+        width: 100vh;
+        height: 100vw;
+
+        display: block;
+    }
+}
+        
+    </style>
+</head>
+<body>
+   
+<div id="toast"></div>
+    
+<div id="exportModal" class="modal">
+    <div class="modal-content">
+           
+             <span class="close-icon-top" id="closeModal">
+                <i class='bx bx-x'></i>
+            </span>
+            
+            <h2>Export Encoded Data</h2>
+
+        <fieldset style="padding: 20px 40px 20px 40px;">
+            <div class="input-group" style="max-width: 100%;">
+            <legend>Date Range:</legend>
+            <div class="row-full">
+            <label>Start Date
+            <input type="date" name="exp_start_date" id="startDate" required>
+            </label>
+            <label>End Date
+            <input type="date" name="exp_end_date" id="endDate" required>
+            </label>
+            <div class="modal-buttons" style="padding: 16px 0px;">
+            <button type="submit" id="exportBtn2" class="save-btn" style="width:100%; flex:1; text-align:center;">
+                Export
+            </button>
+            </div>
+            </div>
+            </div>
+        </fieldset>
+    </div>
+    </div>
+   
+<div id="profileModal" class="modal">
+    <div class="modal-content">
+           
+             <span class="close-icon-top" onclick="closeProfile()">
+                <i class='bx bx-x'></i>
+            </span>
+            
+            <h2>Account Details</h2>
+
+            <form id="profileForm">
+                <div class="profile-edit-img">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" id="modal-preview" class="preview-circle">
+                    <div class="img-controls">
+                        <h4>Profile Picture</h4>
+                        <p>PNG or JPG. Max 2MB.</p>
+                        <label for="imgInput" class="file-label">Upload New Photo</label>
+                        <input type="file" id="emp-imgInput" accept="image/*" class="hidden" onchange="previewImage(event)">
+                    </div>
+                </div>
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="input-group">
+                        <div class="row-2">
+                            <label>Employee ID
+                                <input type="text" id="emp-id" value="EMP-2024-001" readonly/>
+                            </label>
+                            <label>Username
+                                <input type="text" id="emp-name" value="Juan Dela Cruz" readonly/>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Full Name
+                                <input type="text" id="emp-full-name" value="Juan Dela Cruz"/>
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label>Date of Birth
+                                <input type="date" name="emp_birthdate" id="empBdate" required/>
+                            </label>
+                            <label>Sex
+                                <select name="emp_gender" id="empGender" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Male</option>
+                                    <option value="2">Female</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Designation
+                                <select id="emp-role" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Admin Aide - IV</option>
+                                    <option value="2">MRB</option>
+                                    <option value="3">Municipal Link</option>
+                                    <option value="4">Social Welfare Assistant</option>
+                                    <option value="5">Provincial Link</option>
+                                    <option value="6">Social Welfare Officer - III</option>
+                                    <option value="7">Grievance Officer</option>
+                                    <option value="8">Compliance Verification Officer</option>
+                                    <option value="9">Beneficiary Data Officer</option>
+                                    <option value="11">Monitoring and Evaluation Officer</option>
+                                    <option value="10">Division Chief</option>
+                                    <option value="admin">admin</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Area of Assignment</legend>
+                    <div class="input-group">
+                        <div class="row-2">
+                            <label>Office/Province
+                                <select name="area_province" id="area_province" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Agusan del Norte</option>
+                                    <option value="2">Agusan del Sur</option>
+                                    <option value="3">Dinagat Islands</option>
+                                    <option value="4">Surigao del Norte</option>
+                                    <option value="5">Surigao del Sur</option>
+                                    <option value="0">Regional Program Management Office</option>
+                                </select>
+                            </label>
+                            <label>City/Municipality
+                                <select name="area_muni" id="area_muni" required>
+                                    <option value="">Select Municipality</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset id="securitySection">
+                    <legend>Security</legend>
+                    <p class="section-desc">Keep your account safe.</p>
+                    <div class="input-group">
+                        <div class="row-full">
+                            <label>Current Password
+                                <input type="password" id="currentPassword" placeholder="••••••••" required/>
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label>New Password
+                                <input type="password" id="newPassword" placeholder="••••••••" required/>
+                            </label>
+                            <label>Confirm New Password
+                                <input type="password" id="confirmPassword" placeholder="••••••••" required/>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="modal-buttons">
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <button type="button" class="close-btn-text" onclick="closeProfile()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+ 
+    <div id="printModal" class="modal">
+        <div class="modal-content">
+
+            <span class="close-icon-top" onclick="closePrintModal()">
+                <i class='bx bx-x'></i>
+            </span>
+            
+            <h2>Household Details</h2>
+
+                     <div id="printContent" style="margin-top: 10px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto;">
+               
+            </div>
+
+            <div class="modal-buttons" style="margin-top: 15px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" onclick="printPreview()" class="login-btn">
+                    <i class="bx bx-printer"></i> Print
+                </button>
+                <button type="button" class="close-btn-text" onclick="closePrintModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+ 
+    
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+
+            <span class="close-icon-top" onclick="closeModal()">
+                <i class='bx bx-x'></i>
+            </span>
+            
+            <h2>Household Details</h2>
+
+            <form id="modalForm">
+  
+                <fieldset>
+                    <legend>Basic Information</legend>
+                    <div class="input-group">
+                        <div class="row-2">
+                            <label>Household ID
+                                <input type="text" name="HHID" id="modalHHID" readonly/>
+                            </label>
+                            <label>Household Set
+                                <input type="text" name="hh_set" id="hh_set" readonly/>
+                            </label>
+                        </div>
+                        
+                        <div class="row-full">
+                            <p id="oldFullName" class="info-text"></p>
+                        </div>
+
+                        <div class="row-2">
+                            <label>First Name
+                                <input type="text" name="new_fname" id="modalFname" required/>
+                            </label>
+                            <label>Middle Name
+                                <input type="text" name="new_mname" id="modalMname" />
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label>Last Name
+                                <input type="text" name="new_lname" id="modalLname" required/>
+                            </label>
+                            <label>Extension Name
+                                <input type="text" name="new_ename" id="modalEname" />
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label>Date of Birth
+                                <input type="date" name="new_birthdate" id="modalBdate" required/>
+                            </label>
+                            <label>Sex
+                                <select name="new_gender" id="modalGender" required>
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Place of Birth
+                                <input type="text" name="new_ename" id="modalemail" placeholder="REFER TO BIRTH CERTIFICATE" required/>
+                            </label>
+                            <label>Mother's Maiden Name
+                                <input type="text" name="new_ename" id="modalMaidenname" placeholder="MARIA JOSE CRUZ" required/>
+                            </label>
+                            <label>Contact No.
+                                <input type="text" name="new_ename" id="modalcontact"/>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+     
+                <fieldset>
+                    <legend>Address</legend>
+                    <div class="input-group">
+                        <div class="row-full">
+                            <p id="oldAddress" class="info-text"></p>
+                        </div>
+                        <div class="row-2">
+                            <label>Barangay
+                                <input type="text" name="new_brgy" id="modalBrgy" required/>
+                            </label>
+                            <label>Municipality
+                                <input type="text" name="new_municipality" id="modalMunicipality" required/>
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label>Province
+                                <input type="text" name="new_province" id="modalProvince" required/>
+                            </label>
+                            <label>Region
+                                <input type="text" name="new_region" id="modalRegion" required/>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+     
+                <fieldset>
+                    <legend>Monitored Child/ren Information</legend>
+
+                    <div id="childrenContainer"></div>
+
+                    <button type="button" id="addChildBtn" class="add-child-btn">
+                        <i class='bx bx-user-plus'></i> Add Child
+                    </button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Validation Status & Recommendation</legend>
+                    <div class="input-group">
+                        <div class="row-full">
+                            <label>Recommendation
+                                <select name="hh_recom" id="hh_recom" required>
+                                    <option value="">Select</option>
+                                    <option value="-"></option>
+                                    <option value="1">1 - Active</option>
+                                    <option value="6">6 - Duplicate Household</option>
+                                    <option value="8">8 - Waived</option>
+                                    <option value="10">10 - GRS Ineligible</option>
+                                    <option value="14">14 - No 0-18 (No Eligible Member for CVS Monitoring Certified by RPMO)</option>
+                                    <option value="22">22 - Unlocated Household</option>
+                                </select>
+                            </label>
+                            <div id="dupRefContainer" style="display:none;">
+                                <label>Duplicate Reference
+                                    <input type="text" name="dup_ref" id="dup_ref" />
+                                </label>
+                            </div>
+                            <label>Validation Status
+                                <select name="val_status" id="modalStatus" required>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Validated - Complete Documents">Validated - Complete Documents</option>
+                                    <option value="Validated - Incomplete Documents">Validated - Incomplete Documents</option>
+                                    <option value="Referred to other Area">Referred to other Area</option>
+                                    <option value="Referred to Grievance Officer">Referred to Grievance Officer</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Notes
+                                <textarea name="notes" id="modalNotes" rows="3" placeholder="Add remarks..."></textarea>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <button type="button" class="close-btn-text" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="loginOverlay">
+        <div class="login_cap">  
+        <h2>Weaving Data Into Clarity</h2>
+        <p style="font-size: 14px;">is a digital platform designed to support the efficient tracking and management of deliverables under the <b>Beneficiary Data Management (BDM)
+            System</b> of the Pantawid Pamilyang Pilipino Program in Caraga region. Inspired by the <i>suyam</i> —a traditional Manobo weaving technique from Agusan del Sur—the system reflects the integration and alignment of data, processes, and outputs into a unified and organized framework.
+            </p>
+        </div>
+        <div class="login-box active" id="loginBox">
+            <div style="font-size: 40px; color: #4070f4; margin-bottom: 10px;">
+                <img src="/assets/icon.png" alt="icon" style="width:80px; height:80px;">
+            </div>
+            <h2>SUYAM Caraga</h2>
+            <p style="color: var(--grey-color-light); font-size: 14px; margin-bottom: 20px;">Enter your credentials to access the dashboard</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input id="username" type="text" placeholder="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input id="password" type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+            <p class="toggle-text">
+                Don't have an account? <span class="toggle-link" onclick="toggleLog()">Sign Up</span>
+            </p>
+        </div>
+        <div class="sign-box hidden" id="signBox">
+            <div style="font-size: 40px; color: #4070f4; margin-bottom: 10px;">
+                <img src="/assets/icon.png" alt="icon" style="width:80px; height:80px;">
+            </div>
+            <h2>SUYAM Caraga</h2>
+            <p style="color: var(--grey-color-light); font-size: 14px; margin-bottom: 20px;">Enter your credentials to sign up</p>
+            
+            <form id="signinForm">
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="form-group">
+                        <div class="row-2">
+                            <label>Employee ID
+                                <input type="text" id="sign-emp-id" placeholder="16-00000" required/>
+                                <small id="emp-feedback"></small>
+                            </label>
+                            <label>Username
+                                <input type="text" id="sign-emp-name" placeholder="jdelacruz" required/>
+                                <small id="user-feedback"></small>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Full Name
+                                <input type="text" id="sign-full-name" placeholder="Juana Molina Dela Cruz" required/>
+                                <small id="full-feedback"></small>
+                            </label>
+                        </div>
+                        <div class="row-2">
+                            <label>Date of Birth
+                                <input type="date" name="emp_birthdate" id="sign-empBdate" required/>
+                            </label>
+                            <label>Sex
+                                <select name="emp_gender" id="sign-empGender" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Male</option>
+                                    <option value="2">Female</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Designation
+                                <select id="sign-emp-role" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Admin Aide - IV</option>
+                                    <option value="2">MRB</option>
+                                    <option value="3">Municipal Link</option>
+                                    <option value="4">Social Welfare Assistant</option>
+                                    <option value="5">Provincial Link</option>
+                                    <option value="6">Social Welfare Officer - III</option>
+                                    <option value="7">Grievance Officer</option>
+                                    <option value="8">Compliance Verification Officer</option>
+                                    <option value="9">Beneficiary Data Officer</option>
+                                    <option value="11">Monitoring and Evaluation Officer</option>
+                                    <option value="10">Division Chief</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Area of Assignment</legend>
+                    <div class="form-group">
+                        <div class="row-2">
+                            <label>Office/Province
+                                <select name="area_province" id="sign-area_province" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Agusan del Norte</option>
+                                    <option value="2">Agusan del Sur</option>
+                                    <option value="3">Dinagat Islands</option>
+                                    <option value="4">Surigao del Norte</option>
+                                    <option value="5">Surigao del Sur</option>
+                                    <option value="0">Regional Program Management Office</option>
+                                </select>
+                            </label>
+                            <label>City/Municipality
+                                <select name="area_muni" id="sign-area_muni" required>
+                                    <option value="">Select Municipality</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Password</legend>
+                    <div class="form-group">
+                        <div class="row-full">
+                            <label>Current Password
+                                <input type="password" id="sign-currentPassword" placeholder="••••••••" required/>
+                            </label>
+                        </div>
+                        <div class="row-full">
+                            <label>Confirm New Password
+                                <input type="password" id="sign-confirmPassword" placeholder="••••••••" required/>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <button type="submit" class="signup-btn" id="signUpBtn">Sign Up</button>
+            </form>
+            <p class="toggle-text">
+                Already have an account? <span class="toggle-link" onclick="toggleLog()">Sign In</span>
+            </p>
+        </div>
+    </div>
+
+    <div id="mainApp" class="hidden">
+    <nav class="navbar">
+        <div class="logo_item">
+            <i class="bx bx-menu" id="sidebarOpen"></i>
+            <span>SUYAM</span>
+        </div>
+        <div class="navbar_content">
+             <i class='bx bx-sun theme-toggle' id="themeBtn"></i>
+            <div class="profile-container">
+                <div class="profile-trigger" id="profileTrigger">
+                    <div class="nav-user-details">
+                        <span class="nav-user-name" id="userName">Juan Dela Cruz</span>
+                        <span class="nav-user-role" id="display-role">Social Worker</span>
+                    </div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="nav-avatar" id="display-img">
+                </div>
+                
+                <!-- Popover Menu -->
+                <div class="profile-popover" id="profilePopover">
+                    <div class="popover-item" onclick="openProfile()">
+                        <i class='bx bx-user'></i>
+                        <span class="navlink">Edit Profile</span>
+                    </div>
+                    <div class="popover-item logout" id="logoutBtn_alt">
+                        <i class='bx bx-log-out'></i>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="sidebar">
+            <div class="menu_content">
+                <ul class="menu_items">
+                    <li class="item" onclick="showPage('analytics', this)">
+                        <a href="javascript:void(0)" class="nav_link active-nav">
+                            <span class="navlink_icon"><i class="bx bx-bar-chart-alt-2"></i></span>
+                            <span class="navlink">Data Analytics</span>
+                        </a>
+                    </li>
+                    <li class="item" onclick="showPage('registration', this)">
+                        <a href="javascript:void(0)" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-user-plus"></i></span>
+                            <span class="navlink">Registration</span>
+                        </a>
+                    </li>
+         
+                    <li class="item dropdown">
+                        <a href="javascript:void(0)" class="nav_link" onclick="toggleDropdown(event, this)">
+                            <span class="navlink_icon"><i class="bx bx-cube-alt"></i></span>
+                            <span class="navlink">Scorecard Targets</span>
+                            <i class="bx bx-chevron-down dropdown_icon"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">BBMS Verification</a>
+                            </li>
+                            <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">Capturing 0-2 yrs</a>
+                            </li>
+                            <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">CS-15 | CS-19</a>
+                            </li>
+                            <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">Data Inconsistencies</a>
+                            </li>
+                            <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">Learner's RN</a>
+                            </li>
+                             <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">NAS/NASH</a>
+                            </li>
+                            <li onclick="showPage('targets', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">PhilSys Card Number</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="item" onclick="showPage('print', this)">
+                        <a href="javascript:void(0)" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-printer"></i></span>
+                            <span class="navlink">Print Center</span>
+                        </a>
+                    </li>
+                    <li class="item dropdown" id="manage_drop">
+                        <a href="javascript:void(0)" class="nav_link" onclick="toggleDropdown(event, this)">
+                            <span class="navlink_icon"><i class="bx bx-cog"></i></span>
+                            <span class="navlink">Manage Data</span>
+                            <i class="bx bx-chevron-down dropdown_icon"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li onclick="showPage('manage', this.closest('.dropdown'))">
+                                <a href="javascript:void(0)" class="nav_link" style="font-size: 14px;">Users</a>
+                            </li>
+                         </ul>
+                    </li>                           
+                </ul>
+            </div>
+
+            <div class="bottom_content">
+                <div class="bottom" id="logoutBtn">
+                    <span class="navlink_icon"><i class='bx bx-log-out'></i></span>
+                    <span class="navlink">Logout</span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <main id="analytics" class="content-page active-view">
+        <h1 style="color: var(--grey-color); margin-bottom: 25px;">Dashboard Overview</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+            <div class="stat-icon"><i class='bx bx-user'></i></div>
+                <div class="stat-info">
+                    <h4>Validated</h4>
+                    <span id="count-validated">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #4cd13720; color: #4cd137;"><i class='bx bx-check-shield'></i></div>
+                <div class="stat-info">
+                    <h4>Special Cases</h4>
+                    <span id="count-special">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e1b12c20; color: #e1b12c;"><i class='bx bx-file'></i></div>
+                <div class="stat-info">
+                    <h4>Referred</h4>
+                    <span id="count-other">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ff797920; color: #ff7979;"><i class='bx bx-hourglass'></i></div>
+                <div class="stat-info">
+                    <h4>Pending</h4>
+                    <span id="count-pending">0</span>
+                </div>
+            </div>
+        </div>
+
+            <div class="card">
+                <h3 style="color: var(--grey-color); margin-bottom: 20px;">Registration Trend (Last 7 Days)</h3>
+                <div id="chart-bars" style="height: 220px; display: flex; align-items: flex-end; border-left: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 5px;">
+
+                </div>
+            </div>
+            <div class="chart-labels"></div>
+            <div style="display: flex; justify-content: space-between; margin-top: 10px; color: var(--grey-color-light); font-size: 12px;">
+     
+            </div>
+    </main>
+
+    <main id="registration" class="content-page">
+        <h1 style="color: var(--grey-color); margin-bottom: 25px;">Registration Portal</h1>
+        
+        <div class="card">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="regSearch" placeholder="Search potential families by name, or household id..." >
+                </div>
+                <button type="button" class="login-btn" id="regBtn">
+                    <i class='bx bx-search' id="searchIcon"></i>
+                    <span id="searchText">Search</span>
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;">Action</th>
+                            <th>Household ID</th>
+                            <th>Full Name</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="regTableBody">
+               
+                    </tbody>
+                </table>
+				<div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </main>
+    <main id="targets" class="content-page">
+        <h1 style="color: var(--grey-color); margin-bottom: 25px;">Scorecard Targets</h1>
+        
+        <div class="card">
+            <canvas id="sewingCanvas" width="700" height="250"></canvas>
+
+            <p style="color: #666;
+            line-height: 1.6; align-content: center;">We are currently stitching together some data updates to ensure your scorecard is seamless. <br> Please bear with us!</p>
+            
+            <div class="badge">Status: In Progress</div>
+        </div>
+    </main>
+
+    <main id="print" class="content-page">
+        <h1 style="color: var(--grey-color); margin-bottom: 25px;">Print Center</h1>
+        <div class="card">
+            <h3 style="color: var(--grey-color); margin-bottom: 15px;">Report Generation</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div style="border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; text-align: center;">
+                <i class='bx bx-download' style="font-size: 30px; color: #e1b12c;"></i>
+                <h4 style="margin: 10px 0; color: var(--grey-color);">Export Grantee CSV</h4>
+                <button class="login-btn" onclick="exportCSVGrantee()">Download</button>
+            </div>
+            <div style="border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; text-align: center;">
+                <i class='bx bx-download' style="font-size: 30px; color: #00a8ff;"></i>
+                <h4 style="margin: 10px 0; color: var(--grey-color);">Export Child List CSV</h4>
+                <button class="login-btn" onclick="exportCSVChild()">Download</button>
+            </div>
+            <div style="border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; text-align: center;">
+                <i class='bx bx-download' style="font-size: 30px; color: #7100ff;"></i>
+                <h4 style="margin: 10px 0; color: var(--grey-color);">Export Encoded Data</h4>
+                <button id="exportBtn" class="login-btn">Download</button>
+            </div>
+            </div>
+        </div>
+        <div class="card">
+            
+            
+            
+            <div class="search-container">
+                <div class="search-box" style="margin-bottom: 20px;">
+                <i class='bx bx-search'></i>
+                <input type="text" id="manageSearchInput" placeholder="Search records to print...">
+                </div>
+                <button type="button" class="login-btn" id="regBtn2" style="height: 100%;">
+                    <i class='bx bx-search' id="searchIcon2"></i>
+                    <span id="searchText2">Search</span>
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;">Action</th>
+                            <th>Household ID</th>
+                            <th>Full Name</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manageTableBody">
+            
+                    </tbody>
+                </table>
+
+                <div id="managePagination" class="pagination"></div>
+            </div>
+        </div>
+    </main>
+
+    <main id="manage" class="content-page">
+        <h1 style="color: var(--grey-color); margin-bottom: 25px;">Database Management</h1>
+        
+        <div class="upload-container">
+            <button class="login-btn btn-outline" onclick="toggleUploadOptions()" id="uploadBtn">
+                <i class='bx bx-upload'></i> Upload New Data
+            </button>
+
+            <div class="upload-options" id="uploadOptions">
+                <button type="button" class="opt-item" id="BtnImportUsers">
+                    <i class='bx bx-user-plus'></i> New Users
+                </button>
+                <button type="button" class="opt-item" id="BtnImportPoten_HHs">
+                    <i class='bx bx-home-alt'></i> Potential Households
+                </button>
+                <button type="button" class="opt-item" id="BtnImportJSON">
+                    <i class='bx bx-user-plus'></i> Import Updates
+                </button>
+            </div>
+
+            <input type="file" id="csvImportUsers" accept=".csv" style="display:none">
+            <input type="file" id="csvImportPoten_HHs" accept=".csv" style="display:none">
+            <input type="file" id="jsonFile" accept="application/json" style="display:none">
+
+            <div style="margin-top:10px; width: 100%; background:#eee; border-radius:5px; overflow:hidden;">
+                <div id="uploadProgress" style="width:0%; height:20px; background:#2c3e50; transition: width 0.3s;"></div>
+            </div>
+
+            <div id="uploadConsole" style="margin-top:10px; background:#f8f8f8; height:150px; overflow-y:auto; padding:10px; border:1px solid #ccc; font-family: monospace;"></div>
+        </div>
+
+        <div class="card">
+            <div class="toolbar">
+            <div class="search-box" style="margin-bottom: 20px;">
+                <i class='bx bx-search'></i>
+                <input type="text" id="userSearchInput" placeholder="Search records to edit/delete..." onkeyup="searchManageData()">
+            </div>
+            <div class="search_options">
+                    <button id="search_optionsBtn">
+                        <i class='bx bx-dots-vertical-rounded'></i>
+                    </button>
+                    <div id="search_dropdownMenu" class="search_dropdown hidden">
+                    <button id="importCSVUsers">
+                        <i class='bx bx-upload'></i> Import Users
+                    </button>
+                    <button onclick="exportCSVUsers()">
+                        <i class='bx bx-download'></i> Export Users
+                    </button>
+                </div>
+            </div>
+            </div>
+            <div class="table-container">
+                <table id="userdataTable">
+                    <thead>
+                        <tr>
+                            <th>View</th>
+                            <th>ID Number</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Office</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+            
+                    </tbody>
+                </table>
+            </div>
+        
+            <div id="userPagination" class="pagination"></div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+        function toggleLog() {
+            const loginBox = document.getElementById('loginBox');
+            const signBox = document.getElementById('signBox');
+            
+            loginBox.classList.toggle('active');
+            loginBox.classList.toggle('hidden');
+            
+            signBox.classList.toggle('active');
+            signBox.classList.toggle('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        const body = document.querySelector("body");
+        const sidebar = document.querySelector(".sidebar");
+        const sidebarOpen = document.querySelector("#sidebarOpen");
+        const themeBtn = document.querySelector("#themeBtn");
+        const sidebarOverlay = document.querySelector("#sidebarOverlay");
+        const loginForm = document.getElementById("loginForm");
+        const loginOverlay = document.getElementById("loginOverlay");
+        const mainApp = document.getElementById("mainApp");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const profileTrigger = document.getElementById("profileTrigger");
+        const profilePopover = document.getElementById("profilePopover");
+ 
+        profileTrigger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            profilePopover.classList.toggle("show");
+        });
+
+        document.addEventListener("click", () => {
+            profilePopover.classList.remove("show");
+        });
+   
+        sidebarOpen.addEventListener("click", () => {
+            if (window.innerWidth < 768) {
+                sidebar.classList.toggle("show");
+            } else {
+                sidebar.classList.toggle("close");
+            }
+        });
+
+        sidebarOverlay.addEventListener("click", () => sidebar.classList.remove("show"));
+
+        themeBtn.addEventListener("click", () => {
+            body.classList.toggle("dark");
+            themeBtn.classList.toggle("bx-moon");
+        });
+
+
+        
+       function showPage(pageId, element) {
+            document.querySelectorAll('.nav_link')
+                .forEach(link => link.classList.remove('active-nav'));
+
+            const navLink = element?.querySelector('.nav_link');
+            if (navLink) navLink.classList.add('active-nav');
+
+            document.querySelectorAll('.content-page')
+                .forEach(page => page.classList.remove('active-view'));
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active-view');
+            } else {
+                console.error("Page not found:", pageId);
+            }
+
+            if (window.innerWidth < 768) sidebar.classList.remove("show");
+
+            const upload = document.getElementById('uploadOptions');
+            if (upload) upload.classList.remove('active');
+        }
+
+        function toggleDropdown(e, element) {
+            if (sidebar.classList.contains("close")) return; 
+            
+            e.stopPropagation();
+            const parent = element.parentElement;
+            parent.classList.toggle('active');
+        }
+
+        
+        
+        const municipalityData = {
+            "1": ["Buenavista","Butuan City","Cabadbaran City","Carmen","Jabonga","Kitcharao","Las Nieves","Magallanes","Nasipit","Remedios T. Romualdez","Santiago","Tubay"],
+            "2": ["Bayugan City","Bunawan","Esperanza","La Paz","Loreto","Prosperidad","Rosario","San Francisco","San Luis","Santa Josefa","Sibagat","Talacogon","Trento","Veruela"],
+            "3": ["Basilisa","Cagdianao","Dinagat","Libjo","Loreto","San Jose","Tubajon"],
+            "4": ["Alegria","Bacuag","Burgos","Claver","Dapa","Del Carmen","General Luna","Gigaquit","Mainit","Malimono","Pilar","Placer","San Benito","San Francisco","San Isidro","Santa Monica","Sison","Socorro","Surigao City","Tagana-An","Tubod"],
+            "5": ["Barobo","Bayabas","Bislig City","Cagwait","Cantilan","Carmen","Carrascal","Cortes","Hinatuan","Lanuza","Lianga","Lingig","Madrid","Marihatag","San Agustin","San Miguel","Tagbina","Tago","Tandag City"],
+            "0": ["Regional Office"]
+        };
+
+        function setupDependentDropdown(provinceId, municipalityId, data) {
+        const provinceSelect = document.getElementById(provinceId);
+        const municipalitySelect = document.getElementById(municipalityId);
+
+        if (!provinceSelect || !municipalitySelect) return;
+
+        provinceSelect.addEventListener('change', function () {
+            const selected = this.value;
+            municipalitySelect.innerHTML = '<option value="">Select Municipality</option>';
+
+            if (data[selected]) {
+                data[selected].forEach(muni => {
+                    const option = document.createElement('option');
+                    option.value = muni;
+                    option.textContent = muni;
+                    municipalitySelect.appendChild(option);
+                });
+                }
+            });
+        }
+        setupDependentDropdown('area_province', 'area_muni', municipalityData);
+        setupDependentDropdown('sign-area_province', 'sign-area_muni', municipalityData);
+
+                function toggleAuth(isLoggingIn) {
+            const overlay = document.getElementById('loginOverlay');
+            if (isLoggingIn) {
+                overlay.style.display = 'none';
+                updateUI(); 
+            } else {
+                overlay.style.display = 'flex';
+                sidebar.classList.remove("show");
+            }
+        }
+
+         window.addEventListener("resize", () => {
+            if (window.innerWidth >= 768) sidebar.classList.remove("show");
+        });
+
+        
+        // Animation
+        const canvas = document.getElementById('sewingCanvas');
+        const ctx = canvas.getContext('2d');
+        let x = 0;
+        function drawSewing() {
+            if (!document.getElementById('targets').classList.contains('active-view')) {
+                requestAnimationFrame(drawSewing);
+                return;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.setLineDash([5, 10]);
+            ctx.moveTo(0, 125);
+            ctx.lineTo(canvas.width, 125);
+            ctx.strokeStyle = body.classList.contains('dark') ? '#444' : '#eee';
+            ctx.stroke();
+            const yPos = 125 + Math.sin(x * 0.05) * 40;
+            ctx.beginPath();
+            ctx.arc(x % canvas.width, yPos, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#4070f4';
+            ctx.fill();
+            x += 2;
+            requestAnimationFrame(drawSewing);
+        }
+        drawSewing();
+        
+        
+        // PROFILE MODAL
+        const profileModal = document.getElementById("profileModal");
+
+        window.openProfile = function () {
+            profileModal.classList.add("show");
+            const securitySection = document.getElementById('securitySection');
+            const modalActionBtn = document.getElementById('modalActionBtn');
+            if (securitySection) {
+                modalActionBtn.style.display = 'none';
+                securitySection.style.display = 'flex';
+                securitySection.style.flexDirection = 'column';
+                securitySection.querySelectorAll('input').forEach(input => {
+                input.required = true;
+                });
+            }
+            loadUserToModal();
+        };
+
+        window.closeProfile = function () {
+            profileModal.classList.remove("show");
+        };
+        
+        //User Searchbar Dropdown Opt
+        
+        const btn = document.getElementById("search_optionsBtn");
+        const menu = document.getElementById("search_dropdownMenu");
+
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menu.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", () => {
+            menu.classList.add("hidden");
+        });
+        
+    </script>
+    <script>
+        function printPreview() {
+    const printContent = document.getElementById('printContent');
+
+
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'absolute';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(`
+        <html>
+        <head>
+            <title>Print</title>
+            <style>
+                body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 0; }
+                .page-break { page-break-after: always; }
+                table { border-collapse: collapse; width: 100%; }
+                table, th, td { border: 1px solid black; }
+                th, td { padding: 5px; text-align: left; }
+                /* Include any inline styles your templates use for stamps, logos, etc. */
+            </style>
+        </head>
+        <body>
+            ${printContent.innerHTML}
+        </body>
+        </html>
+    `);
+    doc.close();
+
+
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+
+    setTimeout(() => {
+        document.body.removeChild(iframe);
+    }, 1000);
+}
+        
+    document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("exportModal");
+    const btn = document.getElementById("exportBtn");
+    const close = document.getElementById("closeModal");
+
+    btn.addEventListener("click", () => {
+        modal.classList.add("active");
+    });
+
+    close.addEventListener("click", () => {
+        modal.classList.remove("active");
+    });
+
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            modal.classList.remove("active");
+        }
+    });
+});
+        
+        
+        
+const startDate = document.getElementById('startDate');
+const endDate = document.getElementById('endDate');
+const exportBtn = document.getElementById('exportBtn2');
+
+function checkInputs() {
+    const start = startDate.value.trim();
+    const end = endDate.value.trim();
+
+    exportBtn.disabled = !(start && end);
+}
+
+startDate.addEventListener('input', checkInputs);
+endDate.addEventListener('input', checkInputs);
+
+checkInputs();
+        
+    </script>
+</body>
+</html>

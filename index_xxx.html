@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- Boxicons CSS -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <title>SUYAM</title>
+     <style>
+        :root {
+            /* White Background */
+            --bg-color: #ffffff; 
+            
+            /* Lighter Blue Version */
+            --blue-filter: invert(45%) sepia(93%) saturate(900%) hue-rotate(190deg) brightness(130%) contrast(90%);
+            --glow: rgba(173, 216, 230, 0.4);
+            --speed: 4s;
+            --text-color: #4A90E2;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Clean white background */
+        .universe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            z-index: -1;
+        }
+
+        /* 3D Scene Setup */
+        .scene {
+            perspective: 1000px;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The 3D Container */
+        .star-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: flip var(--speed) linear infinite;
+        }
+
+        /* Universal style for each layer of the image */
+        .layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: var(--blue-filter);
+            backface-visibility: visible;
+        }
+
+        /* STACKING LAYERS TO CREATE 3D DEPTH */
+        .layer:nth-child(1)  { transform: translateZ(5px); }
+        .layer:nth-child(2)  { transform: translateZ(4px); opacity: 0.95; }
+        .layer:nth-child(3)  { transform: translateZ(3px); opacity: 0.9; }
+        .layer:nth-child(4)  { transform: translateZ(2px); opacity: 0.85; }
+        .layer:nth-child(5)  { transform: translateZ(1px); opacity: 0.8; }
+        .layer:nth-child(6)  { transform: translateZ(0px); opacity: 0.75; }
+        .layer:nth-child(7)  { transform: translateZ(-1px); opacity: 0.8; }
+        .layer:nth-child(8)  { transform: translateZ(-2px); opacity: 0.85; }
+        .layer:nth-child(9)  { transform: translateZ(-3px); opacity: 0.9; }
+        .layer:nth-child(10) { transform: translateZ(-4px); opacity: 0.95; }
+        
+        .layer:nth-child(11) { 
+            transform: translateZ(-5px); 
+            filter: var(--blue-filter) drop-shadow(0 0 15px var(--glow));
+        }
+
+        /* Text Styles */
+        .content {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-color);
+            z-index: 10;
+        }
+
+        .suyam-brand {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .maintenance-text {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        .sub-text {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.5;
+        }
+
+        /* The Animation */
+        @keyframes flip {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .star-container {
+                width: 150px;
+                height: 150px;
+            }
+            .suyam-brand { font-size: 1.8rem; }
+            .maintenance-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="universe"></div>
+
+    <div class="scene">
+        <div class="star-container">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+            <img class="layer" src="https://registration4pscrg.x10.network/assets/icon.png" alt="icon">
+        </div>
+    </div>
+
+    <div class="content">
+        <h1 class="suyam-brand">SUYAM</h1>
+        <div class="maintenance-text">SUYAM Caraga Under Maintenance</div>
+        <div class="sub-text">We'll be back soon</div>
+    </div>
+
+</body>
+</html>
